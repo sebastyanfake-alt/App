@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Gamer</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(160deg,#020617,#0b0f1a);
+  color:#e5faff;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.panel{
+  width:95%;
+  max-width:420px;
+  background:#020617;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 0 25px rgba(0,229,255,.25);
+}
+
+.title{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  color:#00e5ff;
+  margin-bottom:14px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.tabs button{
+  flex:1;
+  padding:10px;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  color:#00e5ff;
+  font-weight:bold;
+}
+
+.tabs button.active{
+  background:#00e5ff;
+  color:#020617;
+}
+
+.section{
+  display:none;
+  animation: fade .25s ease-in;
+}
+
+.section.active{
+  display:block;
+}
+
+.option{
+  background:#111827;
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.option span{
+  font-size:15px;
+}
+
+.switch{
+  width:44px;
+  height:24px;
+  background:#020617;
+  border-radius:20px;
+  position:relative;
+}
+
+.switch::before{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#555;
+  border-radius:50%;
+  top:2px;
+  left:2px;
+  transition:.2s;
+}
+
+.switch.on{
+  background:#00e5ff;
+}
+
+.switch.on::before{
+  background:#020617;
+  transform:translateX(20px);
+}
+
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <div class="title">PAINEL</div>
+
+  <div class="tabs">
+    <button class="active" onclick="openTab('aim',this)">AIM</button>
+    <button onclick="openTab('wall',this)">WALL</button>
+    <button onclick="openTab('misc',this)">MISC</button>
+  </div>
+
+  <!-- AIM -->
+  <div id="aim" class="section active">
+    <div class="option">
+      <span>Aimbot</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+    <div class="option">
+      <span>FOV</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+  </div>
+
+  <!-- WALL -->
+  <div id="wall" class="section">
+    <div class="option">
+      <span>Wallhack</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+    <div class="option">
+      <span>ESP</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+  </div>
+
+  <!-- MISC -->
+  <div id="misc" class="section">
+    <div class="option">
+      <span>FPS Boost</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+    <div class="option">
+      <span>No Recoil</span>
+      <div class="switch" onclick="toggle(this)"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggle(el){
+  el.classList.toggle('on');
+}
+</script>
+
+</body>
+</html>
